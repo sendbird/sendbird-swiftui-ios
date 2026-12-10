@@ -16,25 +16,25 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/sendbird/sendbird-chat-sdk-ios",
-            from: "4.39.15"
+            from: "4.39.16"
         ),
         .package(
-            url: "https://github.com/sendbird/sendbird-uikit-ios-spm",
-            from: "3.36.5"
+            url: "https://github.com/sendbird/sendbird-ios-distribution",
+            from: "1.0.5"
         ),
     ],
     targets: [
         .binaryTarget(
             name: "SendbirdSwiftUI",
-            url: "https://github.com/sendbird/sendbird-swiftui-ios/releases/download/1.2.4/SendbirdSwiftUI.xcframework.zip", // SendbirdSwiftUI_URL
-            checksum: "0d537eb4263c302d4a262cb813664ed2211f5604d5b94887e9f0a8ec16ad4f92" // SendbirdSwiftUI_CHECKSUM
+            url: "https://github.com/sendbird/sendbird-swiftui-ios/releases/download/1.3.0/SendbirdSwiftUI.xcframework.zip", // SendbirdSwiftUI_URL
+            checksum: "eddb83292961713a01a485a837655bf4643eacb3ed59e2f16c1a9823b76e506f" // SendbirdSwiftUI_CHECKSUM
         ),
         .target(
             name: "SendbirdSwiftUITarget",
             dependencies: [
                 .target(name: "SendbirdSwiftUI"),
                 .product(name: "SendbirdChatSDK", package: "sendbird-chat-sdk-ios"),
-                .product(name: "SendbirdUIMessageTemplate", package: "sendbird-uikit-ios-spm"),
+                .product(name: "SendbirdUIMessageTemplate", package: "sendbird-ios-distribution"),
             ],
             path: "Framework/Dependency",
             exclude: ["../../Sample", "../../Sources"]

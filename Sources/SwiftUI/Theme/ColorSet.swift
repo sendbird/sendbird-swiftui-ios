@@ -11,7 +11,7 @@ import UIKit
 /// This struct is a wrapper of `SBUColor` of UIKit for SwiftUI.
 /// - WARNING: `ColorSet` must be set before `SendbirdSwiftUI` initialization, and if you change it at runtime, you must call `SBUTheme.set(theme:)'` to reflect it in the generated theme.
 public class ColorSet {
-    // swiftlint:disable all
+    // swiftlint:disable missing_docs
     // MARK: - Primary
     public static var primaryExtraLight: Color {
         get { Color(SBUColorSet.primaryExtraLight) }
@@ -185,7 +185,7 @@ public class ColorSet {
         get { Color(SBUColorSet.highlight) }
         set { SBUColorSet.highlight = newValue.asUIColor() }
     }
-    // swiftlint:enable all
+    // swiftlint:enable missing_docs
 }
 
 extension ColorSet {
