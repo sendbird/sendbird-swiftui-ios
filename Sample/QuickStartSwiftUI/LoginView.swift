@@ -12,8 +12,8 @@ import SendbirdUIKit
 #if canImport(SendbirdSwiftUI)
 import SendbirdSwiftUI
 #endif
-#if canImport(SendbirdUIMessageTemplate)
-import SendbirdUIMessageTemplate
+#if canImport(MessageTemplateRenderer)
+import MessageTemplateRenderer
 #endif
 import SendbirdChatSDK
 

@@ -53,7 +53,7 @@ public struct GroupChannelListView: View {
                 // Apply viewUpdateHandlers recursively
                 viewConverter.applyViewUpdates(to: viewController)
                 
-                moveToChannelIfNeeded(payloadManager.channelURL)
+                moveToChannelIfNeeded()
             }
             .switchUIKitNavigationBar()
             .onDisappear {
@@ -80,10 +80,9 @@ public struct GroupChannelListView: View {
         return shouldUpdateChannelListQuery
     }
     
-    private func moveToChannelIfNeeded(_ channelURL: String?) {
-        DispatchQueue.main.async {
-            if let channelURL = payloadManager.channelURL {
-                payloadManager.clear()
+    private func moveToChannelIfNeeded() {
+        Thread.executeOnMainAsync {
+            payloadManager.consumeChannelURL { channelURL in
                 SendbirdUI.moveToChannel(channelURL: channelURL, channelType: .group)
             }
         }
