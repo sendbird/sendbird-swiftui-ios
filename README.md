@@ -21,7 +21,6 @@ For detailed information and documentation, please visit our [docs homepage](htt
 
   1. [Introduction](#introduction)
   1. [Requirements](#requirements)
-  1. [Configure your application](#configure-your-application)
   1. [Before you start](#before-you-start)
   1. [Build with Claude Code or Codex](#build-with-claude-code-or-codex)
   1. [Get started](#get-started)
@@ -49,58 +48,6 @@ The minimum requirements for Sendbird Chat SwiftUI are:
 * `Sendbird Chat SDK for iOS 4.23.2 or later`
 
 ---
-
-## Configure your application
-
-If you use the default App ID in the SwiftUI sample, skip this section. To use your own application, create or select a test application in the [Sendbird Dashboard](https://dashboard.sendbird.com). Enter its ID in **APP ID** on the sample's sign-in screen, or replace `YOUR_APP_ID` in the code example below.
-
-Guest login and SDK user list queries are **off by default for new applications**. Enable only what you need for the sample, and only in a **test application**. Never enable these settings in production for a sample.
-
-| Feature | Default | When to enable it |
-| --- | --- | --- |
-| Guest login | Deny login | Select **Read & Write** to sign in with just a user ID and create new users automatically. |
-| SDK user list queries | Off | Turn on **Allow retrieving user list** if the sample lists users when creating a channel or inviting members. |
-
-For guest login, use a new user ID or one that has never been issued an access or session token. Users who have been issued a token still need one to sign in.
-
-### Option 1. Use the Sendbird CLI
-
-Use a verified Sendbird account and [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart) 0.7.0 or later. CLI 0.7.0 requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
-
-```sh
-npm install -g @sendbird/cli@latest
-sendbird login
-sendbird org list
-sendbird app list
-```
-
-Replace `YOUR_ORG_ID` and `YOUR_APP_ID` below with your organization ID and the same test App ID you used in the sample. Check both IDs before running any command. If an AI assistant is helping, it should explain which settings it needs to change and ask for your approval first.
-
-Run only the commands you need. To preview a change, replace `--yes` with `--dry-run`.
-
-```sh
-# Allow sign-in without a token.
-sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 0 --yes
-
-# Allow the Chat SDK to retrieve the user list.
-sendbird app sdk-acl set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --allow-user-list-from-sdk true --yes
-```
-
-### Option 2. Use the Sendbird Dashboard
-
-Select the same test application in the [Sendbird Dashboard](https://dashboard.sendbird.com) and go to **Settings > Application > Security**.
-
-- For guest login, select **Read & Write** under **Access token permission** and click **Save**.
-- For SDK user list queries, turn on **Allow retrieving user list** under **Access control list** and click **Save**.
-
-### After testing
-
-Restore the settings you changed. To return to the defaults, select **Deny login** and turn off **Allow retrieving user list**, saving each section separately. Or run the corresponding commands for the same test application.
-
-```sh
-sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 2 --yes
-sendbird app sdk-acl set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --allow-user-list-from-sdk false --yes
-```
 
 ## Before you start
 
@@ -132,7 +79,7 @@ In this guide, we will create a user on the Sendbird dashboard first.
 
 1. Go to the [**Users**](https://dashboard.sendbird.com/application-id/users) menu on the left-hand side of the dashboard and click **Create user+**.
 
-2. Enter the **User ID** and **Nickname**. For this sample, leave **Issue access token** unchecked and click **Create**.
+2. Enter the **User ID** and **Nickname**. If you plan to sign in with only a user ID in a test application, leave **Issue access token** unchecked. Click **Create**.
 
 > **Note**: If the user already has an access or session token, you must provide it when connecting. See [Authentication](/docs/chat/uikit/v3/swiftui/introduction/authentication#1-authentication).
 
@@ -172,6 +119,58 @@ The Client Plugin runs local shell scripts as hooks. Review [What runs on your m
 ## Get started
 
 You can start building a messaging experience in your app by installing Sendbird Chat SwiftUI. This developer kit is an add-on feature to [Sendbird Chat SDK](/docs/chat/sdk/v4/ios/getting-started/send-first-message) so installing it will also install the core Chat SDK.
+
+### Try the sample app using your data
+
+If you use the default App ID in the [SwiftUI sample](Sample/QuickStartSwiftUI.xcodeproj), skip this section. To use your own application, create or select a test application in the [Sendbird Dashboard](https://dashboard.sendbird.com). Enter its ID in **APP ID** on the sample's sign-in screen.
+
+Guest login and SDK user list queries are **off by default for new applications**. Enable only what you need for the sample, and only in a **test application**. Never enable these settings in production for a sample.
+
+| Feature | Default | When to enable it |
+| --- | --- | --- |
+| Guest login | Deny login | Select **Read & Write** to sign in with just a user ID and create new users automatically. |
+| SDK user list queries | Off | Turn on **Allow retrieving user list** if the sample lists users when creating a channel or inviting members. |
+
+For guest login, use a new user ID or one that has never been issued an access or session token. Users who have been issued a token still need one to sign in.
+
+#### Option 1. Use the Sendbird CLI
+
+Use a verified Sendbird account and [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart) 0.7.0 or later. CLI 0.7.0 requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
+
+```sh
+npm install -g @sendbird/cli@latest
+sendbird login
+sendbird org list
+sendbird app list
+```
+
+Replace `YOUR_ORG_ID` and `YOUR_APP_ID` below with your organization ID and the same test App ID you used in the sample. Check both IDs before running any command. If an AI assistant is helping, it should explain which settings it needs to change and ask for your approval first.
+
+Run only the commands you need. To preview a change, replace `--yes` with `--dry-run`.
+
+```sh
+# Allow sign-in without a token.
+sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 0 --yes
+
+# Allow the Chat SDK to retrieve the user list.
+sendbird app sdk-acl set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --allow-user-list-from-sdk true --yes
+```
+
+#### Option 2. Use the Sendbird Dashboard
+
+Select the same test application in the [Sendbird Dashboard](https://dashboard.sendbird.com) and go to **Settings > Application > Security**.
+
+- For guest login, select **Read & Write** under **Access token permission** and click **Save**.
+- For SDK user list queries, turn on **Allow retrieving user list** under **Access control list** and click **Save**.
+
+#### After testing
+
+Restore the settings you changed. To return to the defaults, select **Deny login** and turn off **Allow retrieving user list**, saving each section separately. Or run the corresponding commands for the same test application.
+
+```sh
+sendbird app auth-policy set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --guest-user-policy 2 --yes
+sendbird app sdk-acl set --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --allow-user-list-from-sdk false --yes
+```
 
 ### **Step 1** Create a project
 
@@ -293,7 +292,7 @@ Specifically, the `userID` field shown below must be defined as in the code belo
 The Sendbird Chat SwiftUI internally makes connect requests when needed and connects to the Sendbird server using the user information set in `SBUGlobals.currentUser`. If guest login is enabled and you haven't created a user yet, specify a unique `USER_ID` in the code snippet provided. This action will automatically generate a new user when you connect to the Sendbird server.
 
 
-> **Note**: To connect with just a user ID, [enable guest login](#configure-your-application).
+> **Note**: To connect with just a user ID, [enable guest login for your test application](#try-the-sample-app-using-your-data).
 
 
 Set `currentUser` for Sendbird Chat SwiftUI through the [`SwiftUI App Struct`](https://developer.apple.com/documentation/SwiftUI/App) as below:
