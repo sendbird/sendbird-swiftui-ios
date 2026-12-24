@@ -107,6 +107,7 @@ struct LoginView: View {
                     return
                 }
                 
+                if let appID = UserDefaults.loadAppID() { self.appID = appID }
                 self.userID = userID
                 self.nickname = nickname
                 // A user who logged in with an access token enters it again, because the sample does not store it.

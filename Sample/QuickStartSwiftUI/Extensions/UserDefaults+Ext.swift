@@ -41,6 +41,10 @@ extension UserDefaults {
         return UserDefaults.standard.bool(forKey: Keys.usedToken.rawValue)
     }
     
+    static func loadAppID() -> String? {
+        return UserDefaults.standard.string(forKey: Keys.appID.rawValue)
+    }
+    
     static func loadUserID() -> String? {
         return UserDefaults.standard.string(forKey: Keys.userID.rawValue)
     }

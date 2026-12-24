@@ -91,8 +91,7 @@ class CustomSampleManager {
     ) {
         let createParams = GroupChannelCreateParams()
         if let name { createParams.name = name }
-        // The test users in your application. Uses fixed user IDs instead of requesting the application's user list.
-        createParams.userIds = ["sample-alice", "sample-bob"].filter { $0 != SBUGlobals.currentUser?.userId }
+        // The channel has only the current user, so the samples also open in an application without test users.
         if isOperator, let currentUserId = SBUGlobals.currentUser?.userId {
             createParams.operatorUserIds = [currentUserId]
         }
