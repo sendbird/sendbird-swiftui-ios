@@ -22,6 +22,7 @@ struct LoginView: View {
     
     @State var appID = "FEA2129A-EA73-4EB9-9E0B-EC738E7EB768" // default ID
     @State var userID = ""
+    @State private var accessToken = ""
     @State var nickname = ""
     @State var replyOption: SBUReplyType = .quoteReply
     @State var appearance: Appearance = .light
@@ -43,6 +44,11 @@ struct LoginView: View {
                     .roundedBackground(color: .white)
                 
                 TextField("User ID", text: $userID)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .roundedBackground(color: .white)
+                SecureField("Access token", text: $accessToken)
+                    .textContentType(.oneTimeCode) // Keeps iOS from offering to save the token as a password.
                     .roundedBackground(color: .white)
                 TextField("Nickname", text: $nickname)
                     .roundedBackground(color: .white)
@@ -103,7 +109,8 @@ struct LoginView: View {
                 
                 self.userID = userID
                 self.nickname = nickname
-                logIn()
+                // A user who logged in with an access token enters it again, because the sample does not store it.
+                if UserDefaults.loadUsedToken() == false { logIn() }
             }
             .alert(connectionFailMessage, isPresented: $showConnectionFailAlert) {
                 Button("OK", role: .cancel) { }
@@ -116,6 +123,7 @@ struct LoginView: View {
 extension LoginView {
     func logIn() {
         setupSendbirdUIConfigs()
+        SampleUsers.useInUserSelection()
         
         guard !self.userID.isEmpty && !self.nickname.isEmpty && !self.appID.isEmpty else {
             print("[QuickStartSwiftUI] Missing userID, nickname, or appID.")
@@ -174,6 +182,10 @@ extension LoginView {
         } completionHandler: { _ in
             appDelegate.registerRemoteNotifications()
             SBUGlobals.currentUser = SBUUser(userId: self.userID, nickname: self.nickname)
+            // The sample passes the access token to the SDK and does not store it. In production, get the token from
+            // your own server, which issues it with the Platform API. Never put a Platform API token in the app.
+            let token = self.accessToken.trimmingCharacters(in: .whitespacesAndNewlines)
+            SBUGlobals.accessToken = token.isEmpty ? nil : token
            
             SendbirdUI.connect { user, error in
                 SBULoading.stop()
@@ -182,8 +194,10 @@ extension LoginView {
                     UserDefaults.saveLogInInfo(
                         appId: self.appID,
                         userId: self.userID,
-                        nickname: self.nickname
+                        nickname: self.nickname,
+                        usedToken: token.isEmpty == false
                     )
+                    self.accessToken = ""
                     
                     SBUGlobals.currentUser = SBUUser(user: user)
                     print("[QuickStartSwiftUI] ✅ SendbirdUIKit.connect: \(user.userId) (\(user.nickname))")

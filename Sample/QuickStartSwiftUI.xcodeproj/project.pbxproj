@@ -905,6 +905,7 @@
 		D108B194A79177A0E5886692 /* GroupMutedMemberListViewConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D48DFD3FF62BE218F62CA2C /* GroupMutedMemberListViewConverter.swift */; };
 		D130BC83D31456C9DADF559F /* CustomGroupModerations.ViewConverter.Header.rightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EDE250657479E5DFC57BEF3 /* CustomGroupModerations.ViewConverter.Header.rightView.swift */; };
 		D15448A2AFC32086A87FD72D /* UserDefaults+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB75D9350081AF38A4FAA594 /* UserDefaults+Ext.swift */; };
+		DC179F1DCA602F049E5A1536 /* SampleUsers.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D93B014DDDF0E3B43F1890 /* SampleUsers.swift */; };
 		D191EC56D79AA30CEF8B1EF9 /* SBUMessageTemplate.ErrorMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E8E5203556B06982BC67E60 /* SBUMessageTemplate.ErrorMessages.swift */; };
 		D1A3D8B42F5939F1619D5A36 /* SBUGroupChannelViewController.Unavailable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E512AA6538A2C054A5F952 /* SBUGroupChannelViewController.Unavailable.swift */; };
 		D1CB8CA45AFBC1AB83DE141E /* SBUFeedNotificationChannelViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45AE9457F2764E673A9408D9 /* SBUFeedNotificationChannelViewController.swift */; };
@@ -1954,6 +1955,7 @@
 		BAEB95B332FE15206BBC2DFE /* GroupMemberListViewConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupMemberListViewConverter.swift; sourceTree = "<group>"; };
 		BB3D6D98B9661B747DCF6AA5 /* CustomCreateGroupChannel.SwiftUI.View.Main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCreateGroupChannel.SwiftUI.View.Main.swift; sourceTree = "<group>"; };
 		BB75D9350081AF38A4FAA594 /* UserDefaults+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UserDefaults+Ext.swift"; sourceTree = "<group>"; };
+		C5D93B014DDDF0E3B43F1890 /* SampleUsers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SampleUsers.swift"; sourceTree = "<group>"; };
 		BB8E79F86C80CC2DD59FCC04 /* OpenChannelSettingsView+ViewConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OpenChannelSettingsView+ViewConverter.swift"; sourceTree = "<group>"; };
 		BBF13F185407274DA4BAFF25 /* SBUPendingMessageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SBUPendingMessageManager.swift; sourceTree = "<group>"; };
 		BC12094D92BC2545FC4E1955 /* SBUQuotedBaseMessageView+SwiftUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SBUQuotedBaseMessageView+SwiftUI.swift"; sourceTree = "<group>"; };
@@ -4010,6 +4012,7 @@
 			isa = PBXGroup;
 			children = (
 				BB75D9350081AF38A4FAA594 /* UserDefaults+Ext.swift */,
+				C5D93B014DDDF0E3B43F1890 /* SampleUsers.swift */,
 				670879B256200596D8546552 /* ViewModifiers.swift */,
 			);
 			path = Extensions;
@@ -7599,6 +7602,7 @@
 				D874D119F8A659E5547F6065 /* UIVisualEffectView+SBUIKit.swift in Sources */,
 				C5FBDF91DA19A26BC978B002 /* URL+SBUIKit.swift in Sources */,
 				D15448A2AFC32086A87FD72D /* UserDefaults+Ext.swift in Sources */,
+				DC179F1DCA602F049E5A1536 /* SampleUsers.swift in Sources */,
 				29F300152C1075AB758D7DF6 /* View + ViewModifier.swift in Sources */,
 				28F0FCB98DAAB95E4B0372F1 /* ViewControllerTypeProtocol + swiftUI.swift in Sources */,
 				061D761670DD3846F2EB4B20 /* ViewConverter.swift in Sources */,

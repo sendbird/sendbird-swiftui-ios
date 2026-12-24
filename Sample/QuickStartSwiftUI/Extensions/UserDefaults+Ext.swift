@@ -12,13 +12,14 @@ extension UserDefaults {
         case appID
         case userID
         case nickname
-    
+        case usedToken
     }
     
-    static func saveLogInInfo(appId: String, userId: String, nickname: String) {
+    static func saveLogInInfo(appId: String, userId: String, nickname: String, usedToken: Bool) {
         UserDefaults.standard.set(appId, forKey: Keys.appID.rawValue)
         UserDefaults.standard.set(userId, forKey: Keys.userID.rawValue)
         UserDefaults.standard.set(nickname, forKey: Keys.nickname.rawValue)
+        UserDefaults.standard.set(usedToken, forKey: Keys.usedToken.rawValue)
     }
     
     static func loadLogInInfo() {
@@ -32,6 +33,12 @@ extension UserDefaults {
         UserDefaults.standard.removeObject(forKey: Keys.appID.rawValue)
         UserDefaults.standard.removeObject(forKey: Keys.userID.rawValue)
         UserDefaults.standard.removeObject(forKey: Keys.nickname.rawValue)
+        UserDefaults.standard.removeObject(forKey: Keys.usedToken.rawValue)
+    }
+    
+    /// Whether the last login used an access token.
+    static func loadUsedToken() -> Bool {
+        return UserDefaults.standard.bool(forKey: Keys.usedToken.rawValue)
     }
     
     static func loadUserID() -> String? {

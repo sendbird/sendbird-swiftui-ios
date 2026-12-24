@@ -91,24 +91,18 @@ class CustomSampleManager {
     ) {
         let createParams = GroupChannelCreateParams()
         if let name { createParams.name = name }
-        self.getUserIds { userIds, error in
-            guard let userIds, error == nil else {
+        // The test users in your application. Uses fixed user IDs instead of requesting the application's user list.
+        createParams.userIds = ["sample-alice", "sample-bob"].filter { $0 != SBUGlobals.currentUser?.userId }
+        if isOperator, let currentUserId = SBUGlobals.currentUser?.userId {
+            createParams.operatorUserIds = [currentUserId]
+        }
+            
+        GroupChannel.createChannel(params: createParams) { channel, error in
+            guard let channel, error == nil else {
                 completionHandler(nil, error!)
                 return
             }
-            
-            createParams.userIds = userIds
-            if isOperator, let currentUserId = SBUGlobals.currentUser?.userId {
-                createParams.operatorUserIds = [currentUserId]
-            }
-            
-            GroupChannel.createChannel(params: createParams) { channel, error in
-                guard let channel, error == nil else {
-                    completionHandler(nil, error!)
-                    return
-                }
-                completionHandler(channel, nil)
-            }
+            completionHandler(channel, nil)
         }
     }
     
@@ -262,42 +256,6 @@ class CustomSampleManager {
                     }
                     
                 }
-            }
-        }
-    }
-    
-    /// Util method.
-    /// Gets the user list of current app. (max 10, excludes current user)
-    private static func getUserIds(completionHandler: @escaping ([String]?, SBError?) -> Void) {
-        let query = SendbirdChat.createApplicationUserListQuery { params in
-            params.limit = 10
-        }
-        
-        query.loadNextPage { users, error in
-            guard let users, error == nil else {
-                print("[Fail] User list query error. \(error!)")
-                completionHandler(nil, error!)
-                return
-            }
-            
-            let filteredUsers = users.filter { $0.userId != SBUGlobals.currentUser?.userId }
-                                    .filter { !$0.userId.starts(with: "widget_") }
-            let userIds = filteredUsers.map { $0.userId }
-            completionHandler(userIds, nil)
-        }
-    }
-    
-    /// Util method.
-    /// Gets the user list of current app. (max 10, excludes current user)
-    @available(iOS 13.0, *)
-    private static func getUserIds() async throws -> [String] {
-        return try await withCheckedThrowingContinuation { continuation in
-            self.getUserIds { userIds, error in
-                guard let userIds, error == nil else {
-                    continuation.resume(throwing: error!)
-                    return
-                }
-                continuation.resume(returning: userIds)
             }
         }
     }
